@@ -134,14 +134,14 @@ def page(k):
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{up}style.css">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>'''
-    body = f'''<header class="top band"><a class="brand" href="{up}{c["path"]}"><img src="{up}img/logo.jpg" alt="" width="36" height="36">Ponte Guides</a><nav aria-label="Language"><a class="plink" href="{up}{UI[k]["path"]}">{PLAB[k][0]}</a>{langs}</nav></header>
+    body = f'''<header class="top band"><a class="brand" href="{up}{c["path"]}"><img src="{up}img/logo.jpg" alt="" width="36" height="36"><span translate="no" class="notranslate">Ponte Guides</span></a><nav aria-label="Language"><a class="plink" href="{up}{UI[k]["path"]}">{PLAB[k][0]}</a>{langs}</nav></header>
 <section class="hero band"><div class="ht"><h1>{e(c["h1"])}</h1><p>{e(c["lead"])}</p><div class="hb"><a class="btn big" href="{up}{UI[k]["path"]}">{PLAB[k][0]}</a><a class="btn big line" href="#shop">{c["cta"]}</a></div></div><div class="scene">{bridge()}</div></section>
 <section class="band promo"><div><h2>{PLAB[k][1]}</h2><p>{e(UI[k]["lead"])}</p></div><a class="btn big" href="{up}{UI[k]["path"]}">{PLAB[k][2]}</a></section>
 <section class="band ways"><h2>{c["who"]}</h2><div class="wg">{ways}</div></section>
 <section class="band" id="shop"><h2>{c["shop"]}</h2><div class="grid">{cards}</div><p class="note">{e(c["pay"])}</p></section>
 <section class="band soon" id="soon"><div class="st"><h2>{c["soon"]}</h2><p>{e(c["soonp"])}</p></div><div class="sg">{soon}</div></section>
 <section class="band faq"><div><h2>{c["faqh"]}</h2>{faq}</div><div><h2>{c["about"]}</h2><p>{e(c["abouttx"])}</p><p><a href="mailto:{EMAIL}">{EMAIL}</a> · <a href="{PAYHIP}">payhip.com/PonteGuides</a> · <a href="{PINTEREST}">Pinterest</a></p></div></section>
-<footer class="band"><span>© 2026 Ponte Guides · {TAG[k]}</span><a href="mailto:{EMAIL}">{EMAIL}</a><span>{c["upd"]} {UPDATED}</span></footer>'''
+<footer class="band"><span>© 2026 <span translate="no" class="notranslate">Ponte Guides</span> · {TAG[k]}</span><a href="mailto:{EMAIL}">{EMAIL}</a><span>{c["upd"]} {UPDATED}</span></footer>'''
     if PREVIEW and k == "en":
         return head + body
     return f'<!doctype html>\n<html lang="{c["lang"]}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">{head}</head><body>{body}</body></html>'
@@ -159,14 +159,14 @@ def practice(k):
 <meta property="og:title" content="{e(u["title"])}"><meta property="og:description" content="{e(u["desc"])}"><meta property="og:image" content="{BASE}img/logo.jpg">
 <meta name="claude:viewport-fit-sides" content="cover"><link rel="icon" href="{up}img/logo.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet"><link rel="stylesheet" href="{up}style.css">'''
-    body = f'''<header class="top band"><a class="brand" href="{up}{c["path"]}"><img src="{up}img/logo.jpg" alt="" width="36" height="36">Ponte Guides</a><nav aria-label="Language">{langs}</nav></header>
+    body = f'''<header class="top band"><a class="brand" href="{up}{c["path"]}"><img src="{up}img/logo.jpg" alt="" width="36" height="36"><span translate="no" class="notranslate">Ponte Guides</span></a><nav aria-label="Language">{langs}</nav></header>
 <main class="play band"><div class="pi"><h1>{e(u["h1"])}</h1><p>{e(u["lead"])}</p><div class="tabs" role="group">{tabs}</div></div>
 <section class="game" aria-live="polite"><div class="gh"><div><h2 id="gt">—</h2><p id="gs" class="gsub"></p></div><p class="sc"><span id="sn">0</span>/<span id="st">10</span></p></div>
 <div class="bar"><i id="pb"></i></div><p class="ask" id="ask"></p><div class="opts" id="opts"></div>
 <div class="fb" id="fb" hidden><p id="fbt"></p><button type="button" class="btn" id="nx">{e(u["next"])}</button></div>
 <div class="end" id="end" hidden><p class="big" id="et"></p><p id="eb"></p><button type="button" class="btn" id="ag">{e(u["again"])}</button>
 <div class="cta"><p>{e(u["cta"])}</p><a class="btn" href="{up}{c["path"]}{u["ctah"].replace("../","")}">{e(u["ctab"])}</a></div></div></section></main>
-<footer class="band"><a href="{up}{c["path"]}">{e(u["back"])}</a><span>© 2026 Ponte Guides · {TAG[k]}</span><a href="mailto:{EMAIL}">{EMAIL}</a></footer>
+<footer class="band"><a href="{up}{c["path"]}">{e(u["back"])}</a><span>© 2026 <span translate="no" class="notranslate">Ponte Guides</span> · {TAG[k]}</span><a href="mailto:{EMAIL}">{EMAIL}</a></footer>
 <script type="application/json" id="pdata">{json.dumps(data, ensure_ascii=False).replace("</","<\\/")}</script><script src="{up}practica.js"></script>'''
     return f'<!doctype html>\n<html lang="{c["lang"]}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">{head}</head><body>{body}</body></html>'
 
