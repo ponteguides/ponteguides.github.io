@@ -18,6 +18,7 @@ FIXED = {                         # productos fuera de productos/<serie>/
 def clean_title(t):
     m = re.search(r"\((Business Spanish \d|Espanhol para negócios \d)\)", t)
     if m: return m.group(1) + " · " + re.sub(r"^Español para Negocios \d · ", "", t[:m.start()]).strip()
+    t = re.sub(r"\s*\(leyendas del folclore[^)]*\)", "", t)
     t = re.sub(r"\s*\((guía|cuentos[^)]*|tomo 0[^)]*|Ponte Kids[^)]*|cuaderno de preparación|exam workbook|curso en 8[^)]*|8-lesson[^)]*|membresía[^)]*)\)", "", t)
     t = re.sub(r"\s*\((A1–A2|A2–B1|B1–B2)\)", "", t)
     return t.strip()
@@ -52,7 +53,8 @@ for line in open(os.path.join(ROOT, "CATALOGO.md")):
         serie, code = m.group(1), m.group(2)
         cm = re.search(r"(pt|es)-para-(es|en|pt)", code); combo = cm.group(0) if cm else "pt-para-es"
         if serie == "cuentos":
-            serie = "cuentos-" + code.rsplit("-", 1)[1]           # cuentos-adultos / teens / chicos
+            serie = "cuentos-" + code.rsplit("-", 1)[1]
+            if serie == "cuentos-folclore" or "folclore" in code: serie = "leyendas"           # cuentos-adultos / teens / chicos
         covers = [p for p in glob.glob(os.path.join(ROOT, "productos", m.group(1), code, "portada", "*.png")) if not re.search(r"kdp|cuadrad|pin", p, re.I)]
         cover = sorted(covers)[-1] if covers else None
     img = thumb(n, cover)

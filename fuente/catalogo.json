@@ -840,6 +840,54 @@
 "img": "p72.jpg"
 },
 {
+"n": 73,
+"t": "Leyendas de Brasil en portugués para chicos",
+"serie": "leyendas",
+"combo": "pt-para-es",
+"lv": "A1–A2",
+"pages": 48,
+"price": "9",
+"hot": null,
+"pay": null,
+"img": "p73.jpg"
+},
+{
+"n": 74,
+"t": "Brazilian Legends in Portuguese for Kids",
+"serie": "leyendas",
+"combo": "pt-para-en",
+"lv": "A1–A2",
+"pages": 48,
+"price": "11",
+"hot": null,
+"pay": null,
+"img": "p74.jpg"
+},
+{
+"n": 75,
+"t": "Brazilian Legends in Spanish for Kids",
+"serie": "leyendas",
+"combo": "es-para-en",
+"lv": "A1–A2",
+"pages": 48,
+"price": "11",
+"hot": null,
+"pay": null,
+"img": "p75.jpg"
+},
+{
+"n": 76,
+"t": "Lendas do Brasil em espanhol para crianças",
+"serie": "leyendas",
+"combo": "es-para-pt",
+"lv": "A1–A2",
+"pages": 48,
+"price": "8",
+"hot": null,
+"pay": null,
+"img": "p76.jpg"
+},
+{
 "n": 68,
 "t": "Práctica interactiva: portugués para hispanohablantes",
 "serie": "interactivo",
