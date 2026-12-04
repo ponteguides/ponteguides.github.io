@@ -4,12 +4,14 @@
 import sys, json, html, os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from practica import games, UI
+import shutil
+import catalogo_page as CP
 PLAB = {"en": ("Free practice", "Try it free: two quick games", "Play now"), "es": ("Práctica gratis", "Pruébalo gratis: dos juegos rápidos", "Jugar ahora"), "pt": ("Prática grátis", "Teste grátis: dois jogos rápidos", "Jogar agora")}
 
 BASE = "https://ponteguides.github.io/"   # cambiar cuando el sitio tenga su dirección final
 OUT = sys.argv[1]
 PREVIEW = "--preview" in sys.argv
-UPDATED = "2026-12-03"
+UPDATED = "2026-12-04"
 
 PAYHIP = "https://payhip.com/PonteGuides"
 PINTEREST = "https://ar.pinterest.com/ponteguides/"
@@ -75,7 +77,7 @@ L = {
   title="Ponte Guides: espanhol para brasileiros e fichas para professores",
   desc="Cadernos e fichas em PDF de espanhol para brasileiros e de português para hispanofalantes. Feitos por uma professora das duas línguas.",
   h1="Você já sabe metade.", lead="Cadernos e fichas que levam do português ao espanhol mostrando só o que muda.",
-  cta="Ver os materiais", who="Escolha seu caminho", ways=[("Sou professor de espanhol","40 fichas prontas para imprimir.","#pack-ele"),("Falo português","Cadernos de espanhol para negócios em breve.","#soon"),("Hablo español","Guía en español.","../es/#guia-es"),("I speak English","Guide in English.","../#guia-en")],
+  cta="Ver os materiais", who="Escolha seu caminho", ways=[("Sou professor de espanhol","40 fichas prontas para imprimir.","#pack-ele"),("Falo português","Contos, viagem, negócios e dia a dia em espanhol.","catalogo/"),("Hablo español","Guía en español.","../es/#guia-es"),("I speak English","Guide in English.","../#guia-en")],
   shop="Materiais à venda", pdf="PDF", pages="páginas", buy="Comprar na Hotmart", buy2="Payhip", soon="Em breve: série Negócios", soonp="Quatro cadernos de negócios, um para cada par de idiomas: e-mails, ligações e reuniões reais.",
   faqh="Perguntas frequentes", about="Sobre a Ponte Guides", abouttx="A Ponte Guides cria materiais entre o espanhol e o português do Brasil. Eles são planejados por uma professora de português e de espanhol como línguas estrangeiras, com contraste entre as línguas, gabarito e níveis do QECR. Sem assinatura: você compra o PDF uma vez e ele é seu.",
   pay="Pagamento seguro pela Hotmart e pela Payhip. Cartão, Pix e PayPal conforme o país.", upd="Atualizado",
@@ -135,12 +137,12 @@ def page(k):
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{up}style.css">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>'''
-    body = f'''<header class="top band"><a class="brand" href="{up}{c["path"]}"><img src="{up}img/logo.jpg" alt="" width="36" height="36"><span translate="no" class="notranslate">Ponte Guides</span></a><nav aria-label="Language"><a class="plink" href="{up}{UI[k]["path"]}">{PLAB[k][0]}</a>{langs}</nav></header>
+    body = f'''<header class="top band"><a class="brand" href="{up}{c["path"]}"><img src="{up}img/logo.jpg" alt="" width="36" height="36"><span translate="no" class="notranslate">Ponte Guides</span></a><nav aria-label="Language"><a class="plink" href="{up}{CP.PATH[k]}">{CP.T[k]["nav"]}</a><a class="plink" href="{up}{UI[k]["path"]}">{PLAB[k][0]}</a>{langs}</nav></header>
 <section class="hero band"><div class="ht"><h1>{e(c["h1"])}</h1><p>{e(c["lead"])}</p><div class="hb"><a class="btn big" href="{up}{UI[k]["path"]}">{PLAB[k][0]}</a><a class="btn big line" href="#shop">{c["cta"]}</a></div></div><div class="scene">{bridge()}</div></section>
 <section class="band promo"><div><h2>{PLAB[k][1]}</h2><p>{e(UI[k]["lead"])}</p></div><a class="btn big" href="{up}{UI[k]["path"]}">{PLAB[k][2]}</a></section>
 <section class="band ways"><h2>{c["who"]}</h2><div class="wg">{ways}</div></section>
 <section class="band" id="shop"><h2>{c["shop"]}</h2><div class="grid">{cards}</div><p class="note">{e(c["pay"])}</p></section>
-<section class="band soon" id="soon"><div class="st"><h2>{c["soon"]}</h2><p>{e(c["soonp"])}</p></div><div class="sg">{soon}</div></section>
+{CP.teaser(k, up)}
 <section class="band faq"><div><h2>{c["faqh"]}</h2>{faq}</div><div><h2>{c["about"]}</h2><p>{e(c["abouttx"])}</p><p><a href="mailto:{EMAIL}">{EMAIL}</a> · <a href="{PAYHIP}">payhip.com/PonteGuides</a> · <a href="{INSTAGRAM}">Instagram @ponteguides</a> · <a href="{PINTEREST}">Pinterest</a></p></div></section>
 <footer class="band"><span>© 2026 <span translate="no" class="notranslate">Ponte Guides</span> · {TAG[k]}</span><span><a href="mailto:{EMAIL}">{EMAIL}</a> · <a href="{INSTAGRAM}">Instagram</a></span><span>{c["upd"]} {UPDATED}</span></footer>'''
     if PREVIEW and k == "en":
@@ -175,6 +177,12 @@ for k in L:
     d = os.path.join(OUT, UI[k]["path"]); os.makedirs(d, exist_ok=True)
     open(os.path.join(d, "index.html"), "w").write(practice(k))
 open(os.path.join(OUT, "google866f2d7a24bced29.html"), "w").write("google-site-verification: google866f2d7a24bced29.html")  # Search Console
+CTX = dict(BASE=BASE, TAG=TAG, EMAIL=EMAIL, INSTAGRAM=INSTAGRAM)
+for k in L:
+    d = os.path.join(OUT, CP.PATH[k]); os.makedirs(d, exist_ok=True)
+    open(os.path.join(d, "index.html"), "w").write(CP.catalog(k, L, CTX))
+for f in ("style.css", "practica.js"): shutil.copy(os.path.join(os.path.dirname(os.path.abspath(__file__)), f), OUT)
+shutil.copytree(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "img-cat"), os.path.join(OUT, "img", "cat"), dirs_exist_ok=True)
 open(os.path.join(OUT, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\nSitemap: {BASE}sitemap.xml\n")
-open(os.path.join(OUT, "sitemap.xml"), "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + "".join(f"<url><loc>{BASE}{c['path']}</loc><lastmod>{UPDATED}</lastmod></url>" for c in list(L.values()) + list(UI.values())) + "</urlset>\n")
+open(os.path.join(OUT, "sitemap.xml"), "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + "".join(f"<url><loc>{BASE}{c['path']}</loc><lastmod>{UPDATED}</lastmod></url>" for c in list(L.values()) + list(UI.values()) + [dict(path=x) for x in CP.PATH.values()]) + "</urlset>\n")
 print("ok", OUT)

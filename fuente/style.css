@@ -111,3 +111,29 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;border-
 @media (max-width:480px){.opts{grid-template-columns:minmax(0,1fr)}}
 .hb{display:flex;gap:12px;flex-wrap:wrap}
 .btn.line{background:transparent;color:var(--cr);border:1.5px solid var(--cr)}
+/* catálogo */
+.sg.six{grid-template-columns:repeat(6,minmax(0,1fr))}
+.sg img{width:100%;height:auto;border-radius:6px;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.soon .btn{margin-top:8px}
+.cat h1{font:700 clamp(30px,4vw,44px)/1.1 "Source Serif 4",Georgia,serif;margin:8px 0 8px;color:var(--g)}
+:root[data-theme=dark] .cat h1{color:var(--cr)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .cat h1{color:var(--cr)}}
+.cat .lead{color:var(--mu);max-width:44em;margin:0 0 18px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px;position:sticky;top:0;z-index:2;background:var(--bg);padding:10px 0}
+.chip{font:600 14px Inter,sans-serif;border:1.5px solid var(--ln);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 14px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--g);border-color:var(--g);color:var(--cr)}
+.chip:focus-visible{outline:3px solid var(--au);outline-offset:2px}
+.ser{padding-top:22px}
+.ser h2{margin:0 0 14px}
+.pg{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:18px}
+.pc{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--ln);border-radius:10px;padding:12px}
+.pc img{width:100%;height:auto;aspect-ratio:17/22;object-fit:contain;background:color-mix(in srgb,var(--ln) 60%,transparent);border-radius:5px}
+.pc h3{font:600 15px/1.3 Inter,sans-serif;margin:10px 0 4px}
+.pm{font-size:13px;color:var(--mu);margin:0 0 10px}
+.pf{margin-top:auto;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.pf .pr{flex:1 0 100%;font-size:17px}
+.btn.sm{padding:7px 10px;font-size:14px}
+.tag{font-size:13px;font-weight:600;color:var(--g);background:color-mix(in srgb,var(--au) 22%,transparent);padding:3px 9px;border-radius:5px}
+:root[data-theme=dark] .tag{color:var(--cr)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .tag{color:var(--cr)}}
+@media (max-width:760px){.sg.six{grid-template-columns:repeat(3,minmax(0,1fr))}.pg{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.pc{padding:9px}.chips{flex-wrap:nowrap;overflow-x:auto;margin-inline:-16px;padding-inline:16px}.chip{white-space:nowrap;flex:0 0 auto}}
