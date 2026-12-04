@@ -14,6 +14,7 @@ UPDATED = "2026-12-03"
 PAYHIP = "https://payhip.com/PonteGuides"
 PINTEREST = "https://ar.pinterest.com/ponteguides/"
 EMAIL = "ponteguides@gmail.com"
+INSTAGRAM = "https://www.instagram.com/ponteguides/"
 TAG = {"en": "Intercultural bridges", "es": "Puentes interculturales", "pt": "Pontes interculturais"}
 
 # Productos a la venta. Mantener igual que CATALOGO.md.
@@ -110,7 +111,7 @@ def page(k):
     c = L[k]; up = "../" if c["path"] else ""
     byid = {p["id"]: p for p in P}
     alt = "".join(f'<link rel="alternate" hreflang="{L[x]["lang"]}" href="{BASE}{L[x]["path"]}">' for x in L) + f'<link rel="alternate" hreflang="x-default" href="{BASE}">'
-    ld = [{"@context":"https://schema.org","@type":"Organization","name":"Ponte Guides","url":BASE,"logo":BASE+"img/logo.jpg","sameAs":[PAYHIP,PINTEREST],"email":EMAIL,"slogan":TAG[k]}]
+    ld = [{"@context":"https://schema.org","@type":"Organization","name":"Ponte Guides","url":BASE,"logo":BASE+"img/logo.jpg","sameAs":[PAYHIP,PINTEREST,INSTAGRAM],"email":EMAIL,"slogan":TAG[k]}]
     for pid in ORDER[k]:
         p = byid[pid]
         ld.append({"@context":"https://schema.org","@type":"Product","name":p["t"][k],"description":p["d"][k],"image":BASE+"img/"+p["img"],"brand":{"@type":"Brand","name":"Ponte Guides"},
@@ -140,8 +141,8 @@ def page(k):
 <section class="band ways"><h2>{c["who"]}</h2><div class="wg">{ways}</div></section>
 <section class="band" id="shop"><h2>{c["shop"]}</h2><div class="grid">{cards}</div><p class="note">{e(c["pay"])}</p></section>
 <section class="band soon" id="soon"><div class="st"><h2>{c["soon"]}</h2><p>{e(c["soonp"])}</p></div><div class="sg">{soon}</div></section>
-<section class="band faq"><div><h2>{c["faqh"]}</h2>{faq}</div><div><h2>{c["about"]}</h2><p>{e(c["abouttx"])}</p><p><a href="mailto:{EMAIL}">{EMAIL}</a> · <a href="{PAYHIP}">payhip.com/PonteGuides</a> · <a href="{PINTEREST}">Pinterest</a></p></div></section>
-<footer class="band"><span>© 2026 <span translate="no" class="notranslate">Ponte Guides</span> · {TAG[k]}</span><a href="mailto:{EMAIL}">{EMAIL}</a><span>{c["upd"]} {UPDATED}</span></footer>'''
+<section class="band faq"><div><h2>{c["faqh"]}</h2>{faq}</div><div><h2>{c["about"]}</h2><p>{e(c["abouttx"])}</p><p><a href="mailto:{EMAIL}">{EMAIL}</a> · <a href="{PAYHIP}">payhip.com/PonteGuides</a> · <a href="{INSTAGRAM}">Instagram @ponteguides</a> · <a href="{PINTEREST}">Pinterest</a></p></div></section>
+<footer class="band"><span>© 2026 <span translate="no" class="notranslate">Ponte Guides</span> · {TAG[k]}</span><span><a href="mailto:{EMAIL}">{EMAIL}</a> · <a href="{INSTAGRAM}">Instagram</a></span><span>{c["upd"]} {UPDATED}</span></footer>'''
     if PREVIEW and k == "en":
         return head + body
     return f'<!doctype html>\n<html lang="{c["lang"]}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">{head}</head><body>{body}</body></html>'
@@ -166,7 +167,7 @@ def practice(k):
 <div class="fb" id="fb" hidden><p id="fbt"></p><button type="button" class="btn" id="nx">{e(u["next"])}</button></div>
 <div class="end" id="end" hidden><p class="big" id="et"></p><p id="eb"></p><button type="button" class="btn" id="ag">{e(u["again"])}</button>
 <div class="cta"><p>{e(u["cta"])}</p><a class="btn" href="{up}{c["path"]}{u["ctah"].replace("../","")}">{e(u["ctab"])}</a></div></div></section></main>
-<footer class="band"><a href="{up}{c["path"]}">{e(u["back"])}</a><span>© 2026 <span translate="no" class="notranslate">Ponte Guides</span> · {TAG[k]}</span><a href="mailto:{EMAIL}">{EMAIL}</a></footer>
+<footer class="band"><a href="{up}{c["path"]}">{e(u["back"])}</a><span>© 2026 <span translate="no" class="notranslate">Ponte Guides</span> · {TAG[k]}</span><span><a href="mailto:{EMAIL}">{EMAIL}</a> · <a href="{INSTAGRAM}">Instagram</a></span></footer>
 <script type="application/json" id="pdata">{json.dumps(data, ensure_ascii=False).replace("</","<\\/")}</script><script src="{up}practica.js"></script>'''
     return f'<!doctype html>\n<html lang="{c["lang"]}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">{head}</head><body>{body}</body></html>'
 
