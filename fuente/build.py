@@ -13,6 +13,8 @@ UPDATED = "2026-12-03"
 
 PAYHIP = "https://payhip.com/PonteGuides"
 PINTEREST = "https://ar.pinterest.com/ponteguides/"
+EMAIL = "ponteguides@gmail.com"
+TAG = {"en": "Intercultural bridges", "es": "Puentes interculturales", "pt": "Pontes interculturais"}
 
 # Productos a la venta. Mantener igual que CATALOGO.md.
 P = [
@@ -53,7 +55,7 @@ L = {
        ("Which level do I need?","Each workbook shows its level on the cover (A1–A2, B1, B2). Starting from zero? Pick A1–A2."),
        ("Can I use it with my students?","Yes, you may print copies for your own classes. Sharing or reselling the file is not allowed."),
        ("Are answers included?","Yes, every activity has its answer key at the end."),
-       ("What if something goes wrong?","Message us through the store where you bought it and we will fix it. On Hotmart you can request a refund yourself within the guarantee period.")]),
+       ("What if something goes wrong?","Write to ponteguides@gmail.com or message us through the store where you bought it, and we will fix it. On Hotmart you can request a refund yourself within the guarantee period.")]),
  "es": dict(path="es/", lang="es", name="Español",
   title="Ponte Guides: guías y cuadernos de portugués de Brasil para hispanohablantes",
   desc="Guías y cuadernos en PDF para pasar del español al portugués de Brasil, y fichas para profes de portugués y de español. Hechos por una profesora de ambas lenguas.",
@@ -67,7 +69,7 @@ L = {
        ("¿Qué nivel necesito?","Cada cuaderno indica el nivel en la tapa (A1–A2, B1, B2). Si empiezas de cero, elige A1–A2."),
        ("¿Puedo usarlo con mis alumnos?","Sí, puedes imprimir copias para tus clases. No se permite compartir ni revender el archivo."),
        ("¿Tiene soluciones?","Sí, todas las actividades traen las soluciones al final."),
-       ("¿Y si tengo un problema?","Escríbenos por la tienda donde compraste y lo resolvemos. En Hotmart puedes pedir el reembolso tú mismo dentro del plazo de garantía.")]),
+       ("¿Y si tengo un problema?","Escríbenos a ponteguides@gmail.com o por la tienda donde compraste, y lo resolvemos. En Hotmart puedes pedir el reembolso tú mismo dentro del plazo de garantía.")]),
  "pt": dict(path="pt/", lang="pt-BR", name="Português",
   title="Ponte Guides: espanhol para brasileiros e fichas para professores",
   desc="Cadernos e fichas em PDF de espanhol para brasileiros e de português para hispanofalantes. Feitos por uma professora das duas línguas.",
@@ -81,7 +83,7 @@ L = {
        ("Qual nível eu preciso?","Cada caderno mostra o nível na capa (A1–A2, B1, B2). Começando do zero? Escolha A1–A2."),
        ("Posso usar com meus alunos?","Sim, você pode imprimir cópias para as suas aulas. Não é permitido compartilhar nem revender o arquivo."),
        ("Tem gabarito?","Sim, todas as atividades têm gabarito no final."),
-       ("E se tiver algum problema?","Fale com a gente pela loja onde comprou e resolvemos. Na Hotmart você mesmo pode pedir reembolso dentro do prazo de garantia.")]),
+       ("E se tiver algum problema?","Escreva para ponteguides@gmail.com ou fale com a gente pela loja onde comprou, e resolvemos. Na Hotmart você mesmo pode pedir reembolso dentro do prazo de garantia.")]),
 }
 ORDER = {"en": ["guia-en","pack-ple","guia-es","pack-ele"], "es": ["guia-es","pack-ple","guia-en","pack-ele"], "pt": ["pack-ele","pack-ple","guia-es","guia-en"]}
 PAIRS = [("ciudad","cidade"),("noche","noite"),("hablar","falar"),("llamar","chamar"),("hay","tem"),("mucho","muito")]
@@ -108,7 +110,7 @@ def page(k):
     c = L[k]; up = "../" if c["path"] else ""
     byid = {p["id"]: p for p in P}
     alt = "".join(f'<link rel="alternate" hreflang="{L[x]["lang"]}" href="{BASE}{L[x]["path"]}">' for x in L) + f'<link rel="alternate" hreflang="x-default" href="{BASE}">'
-    ld = [{"@context":"https://schema.org","@type":"Organization","name":"Ponte Guides","url":BASE,"logo":BASE+"img/logo.jpg","sameAs":[PAYHIP,PINTEREST]}]
+    ld = [{"@context":"https://schema.org","@type":"Organization","name":"Ponte Guides","url":BASE,"logo":BASE+"img/logo.jpg","sameAs":[PAYHIP,PINTEREST],"email":EMAIL,"slogan":TAG[k]}]
     for pid in ORDER[k]:
         p = byid[pid]
         ld.append({"@context":"https://schema.org","@type":"Product","name":p["t"][k],"description":p["d"][k],"image":BASE+"img/"+p["img"],"brand":{"@type":"Brand","name":"Ponte Guides"},
@@ -138,8 +140,8 @@ def page(k):
 <section class="band ways"><h2>{c["who"]}</h2><div class="wg">{ways}</div></section>
 <section class="band" id="shop"><h2>{c["shop"]}</h2><div class="grid">{cards}</div><p class="note">{e(c["pay"])}</p></section>
 <section class="band soon" id="soon"><div class="st"><h2>{c["soon"]}</h2><p>{e(c["soonp"])}</p></div><div class="sg">{soon}</div></section>
-<section class="band faq"><div><h2>{c["faqh"]}</h2>{faq}</div><div><h2>{c["about"]}</h2><p>{e(c["abouttx"])}</p><p><a href="{PAYHIP}">payhip.com/PonteGuides</a> · <a href="{PINTEREST}">Pinterest</a></p></div></section>
-<footer class="band"><span>© 2026 Ponte Guides</span><span>{c["upd"]} {UPDATED}</span></footer>'''
+<section class="band faq"><div><h2>{c["faqh"]}</h2>{faq}</div><div><h2>{c["about"]}</h2><p>{e(c["abouttx"])}</p><p><a href="mailto:{EMAIL}">{EMAIL}</a> · <a href="{PAYHIP}">payhip.com/PonteGuides</a> · <a href="{PINTEREST}">Pinterest</a></p></div></section>
+<footer class="band"><span>© 2026 Ponte Guides · {TAG[k]}</span><a href="mailto:{EMAIL}">{EMAIL}</a><span>{c["upd"]} {UPDATED}</span></footer>'''
     if PREVIEW and k == "en":
         return head + body
     return f'<!doctype html>\n<html lang="{c["lang"]}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">{head}</head><body>{body}</body></html>'
@@ -164,7 +166,7 @@ def practice(k):
 <div class="fb" id="fb" hidden><p id="fbt"></p><button type="button" class="btn" id="nx">{e(u["next"])}</button></div>
 <div class="end" id="end" hidden><p class="big" id="et"></p><p id="eb"></p><button type="button" class="btn" id="ag">{e(u["again"])}</button>
 <div class="cta"><p>{e(u["cta"])}</p><a class="btn" href="{up}{c["path"]}{u["ctah"].replace("../","")}">{e(u["ctab"])}</a></div></div></section></main>
-<footer class="band"><a href="{up}{c["path"]}">{e(u["back"])}</a><span>© 2026 Ponte Guides</span></footer>
+<footer class="band"><a href="{up}{c["path"]}">{e(u["back"])}</a><span>© 2026 Ponte Guides · {TAG[k]}</span><a href="mailto:{EMAIL}">{EMAIL}</a></footer>
 <script type="application/json" id="pdata">{json.dumps(data, ensure_ascii=False).replace("</","<\\/")}</script><script src="{up}practica.js"></script>'''
     return f'<!doctype html>\n<html lang="{c["lang"]}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">{head}</head><body>{body}</body></html>'
 
