@@ -888,6 +888,54 @@
 "img": "p76.jpg"
 },
 {
+"n": 77,
+"t": "Cuentos clásicos en portugués para chicos",
+"serie": "clasicos",
+"combo": "pt-para-es",
+"lv": "A1–A2",
+"pages": 50,
+"price": "9",
+"hot": null,
+"pay": null,
+"img": "p77.jpg"
+},
+{
+"n": 78,
+"t": "Classic Fairy Tales in Portuguese for Kids",
+"serie": "clasicos",
+"combo": "pt-para-en",
+"lv": "A1–A2",
+"pages": 50,
+"price": "11",
+"hot": null,
+"pay": null,
+"img": "p78.jpg"
+},
+{
+"n": 79,
+"t": "Classic Fairy Tales in Spanish for Kids",
+"serie": "clasicos",
+"combo": "es-para-en",
+"lv": "A1–A2",
+"pages": 48,
+"price": "11",
+"hot": null,
+"pay": null,
+"img": "p79.jpg"
+},
+{
+"n": 80,
+"t": "Contos clássicos em espanhol para crianças",
+"serie": "clasicos",
+"combo": "es-para-pt",
+"lv": "A1–A2",
+"pages": 48,
+"price": "8",
+"hot": null,
+"pay": null,
+"img": "p80.jpg"
+},
+{
 "n": 68,
 "t": "Práctica interactiva: portugués para hispanohablantes",
 "serie": "interactivo",
