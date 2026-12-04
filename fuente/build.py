@@ -173,6 +173,7 @@ def practice(k):
 for k in L:
     d = os.path.join(OUT, UI[k]["path"]); os.makedirs(d, exist_ok=True)
     open(os.path.join(d, "index.html"), "w").write(practice(k))
+open(os.path.join(OUT, "google866f2d7a24bced29.html"), "w").write("google-site-verification: google866f2d7a24bced29.html")  # Search Console
 open(os.path.join(OUT, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\nSitemap: {BASE}sitemap.xml\n")
 open(os.path.join(OUT, "sitemap.xml"), "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + "".join(f"<url><loc>{BASE}{c['path']}</loc><lastmod>{UPDATED}</lastmod></url>" for c in list(L.values()) + list(UI.values())) + "</urlset>\n")
 print("ok", OUT)
