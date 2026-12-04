@@ -802,5 +802,53 @@
 "hot": null,
 "pay": "https://payhip.com/b/Dqu35",
 "img": "p68.jpg"
+},
+{
+"n": 31,
+"t": "Club Ponte: fichas mensuales para profes de portugués",
+"serie": "club",
+"combo": "pt-para-es",
+"lv": "",
+"pages": null,
+"price": "5",
+"hot": null,
+"pay": null,
+"img": "p31a.jpg"
+},
+{
+"n": 31,
+"t": "Club Ponte: monthly worksheets for Portuguese teachers",
+"serie": "club",
+"combo": "pt-para-en",
+"lv": "",
+"pages": null,
+"price": "5",
+"hot": null,
+"pay": null,
+"img": "p31b.jpg"
+},
+{
+"n": 31,
+"t": "Club Ponte: monthly worksheets for Spanish teachers",
+"serie": "club",
+"combo": "es-para-en",
+"lv": "",
+"pages": null,
+"price": "5",
+"hot": null,
+"pay": null,
+"img": "p31c.jpg"
+},
+{
+"n": 31,
+"t": "Clube Ponte: fichas mensais para professores de espanhol",
+"serie": "club",
+"combo": "es-para-pt",
+"lv": "",
+"pages": null,
+"price": "5",
+"hot": null,
+"pay": null,
+"img": "p31d.jpg"
 }
 ]

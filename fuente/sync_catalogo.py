@@ -60,5 +60,11 @@ for line in open(os.path.join(ROOT, "CATALOGO.md")):
     out.append(dict(n=n, t=clean_title(title), serie=serie, combo=combo, lv=level(title),
                     pages=int(pm.group(0)) if pm else None, price=re.sub(r"[^\d]", "", price) or None,
                     hot=hot.group(0) if hot else None, pay=pay.group(0) if pay else None, img=img))
+# Club Ponte (31): membresía mensual para profes, una entrada por versión
+CLUB = "productos/club/club-2026-12-fiestas/portada/club-{}-2026-12-portada.png"
+for i, cb in enumerate(["pt-para-es", "pt-para-en", "es-para-en", "es-para-pt"]):
+    out.append(dict(n=31, t={"pt-para-es": "Club Ponte: fichas mensuales para profes de portugués", "pt-para-en": "Club Ponte: monthly worksheets for Portuguese teachers",
+                             "es-para-en": "Club Ponte: monthly worksheets for Spanish teachers", "es-para-pt": "Clube Ponte: fichas mensais para professores de espanhol"}[cb],
+                    serie="club", combo=cb, lv="", pages=None, price="5", hot=None, pay=None, img=thumb(f"31{'abcd'[i]}", os.path.join(ROOT, CLUB.format(cb)))))
 json.dump(out, open(os.path.join(HERE, "catalogo.json"), "w"), ensure_ascii=False, indent=0)
 print(len(out), "productos;", sum(1 for x in out if x["hot"] or x["pay"]), "a la venta;", sum(1 for x in out if not x["img"]), "sin portada")

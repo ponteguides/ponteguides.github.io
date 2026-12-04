@@ -138,11 +138,11 @@ def page(k):
 <link rel="stylesheet" href="{up}style.css">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>'''
     body = f'''<header class="top band"><a class="brand" href="{up}{c["path"]}"><img src="{up}img/logo.jpg" alt="" width="36" height="36"><span translate="no" class="notranslate">Ponte Guides</span></a><nav aria-label="Language"><a class="plink" href="{up}{CP.PATH[k]}">{CP.T[k]["nav"]}</a><a class="plink" href="{up}{UI[k]["path"]}">{PLAB[k][0]}</a>{langs}</nav></header>
-<section class="hero band"><div class="ht"><h1>{e(c["h1"])}</h1><p>{e(c["lead"])}</p><div class="hb"><a class="btn big" href="{up}{UI[k]["path"]}">{PLAB[k][0]}</a><a class="btn big line" href="#shop">{c["cta"]}</a></div></div><div class="scene">{bridge()}</div></section>
+<section class="hero band"><div class="ht"><h1>{e(c["h1"])}</h1><p>{e(c["lead"])}</p><div class="hb"><a class="btn big" href="{up}{CP.PATH[k]}">{CP.SHOW[k][3]}</a><a class="btn big line" href="{up}{UI[k]["path"]}">{PLAB[k][0]}</a></div></div><div class="scene">{bridge()}</div></section>
+{CP.series_band(k, up)}
 <section class="band promo"><div><h2>{PLAB[k][1]}</h2><p>{e(UI[k]["lead"])}</p></div><a class="btn big" href="{up}{UI[k]["path"]}">{PLAB[k][2]}</a></section>
 <section class="band ways"><h2>{c["who"]}</h2><div class="wg">{ways}</div></section>
 <section class="band" id="shop"><h2>{c["shop"]}</h2><div class="grid">{cards}</div><p class="note">{e(c["pay"])}</p></section>
-{CP.teaser(k, up)}
 <section class="band faq"><div><h2>{c["faqh"]}</h2>{faq}</div><div><h2>{c["about"]}</h2><p>{e(c["abouttx"])}</p><p><a href="mailto:{EMAIL}">{EMAIL}</a> · <a href="{PAYHIP}">payhip.com/PonteGuides</a> · <a href="{INSTAGRAM}">Instagram @ponteguides</a> · <a href="{PINTEREST}">Pinterest</a></p></div></section>
 <footer class="band"><span>© 2026 <span translate="no" class="notranslate">Ponte Guides</span> · {TAG[k]}</span><span><a href="mailto:{EMAIL}">{EMAIL}</a> · <a href="{INSTAGRAM}">Instagram</a></span><span>{c["upd"]} {UPDATED}</span></footer>'''
     if PREVIEW and k == "en":

@@ -8,26 +8,26 @@ T = {
  "en": dict(nav="All guides", title="All Ponte Guides workbooks: Portuguese and Spanish, for adults, teens and kids",
    desc="Every Ponte Guides title in one place: Brazilian Portuguese and Spanish workbooks, graded short stories, travel, business, Celpe-Bras and kids' activity books.",
    h1="All our guides", lead="{n} titles in four language combinations. The ones marked “Coming soon” are finished and will be in the store shortly.",
-   all="All", buy="Hotmart", buy2="Payhip", soon="Coming soon", pages="pages", app="app",
+   all="All", buy="Hotmart", buy2="Payhip", soon="Coming soon", pages="pages", app="app", club="20 worksheets a month · USD 5/month",
    home="Back to home", tease="All our guides", teasep="Adults, teens and kids: stories, travel, business, everyday Portuguese and Spanish, Celpe-Bras.", teaseb="See all {n} guides",
    combos={"pt-para-es":"Portuguese for Spanish speakers","pt-para-en":"Portuguese for English speakers","es-para-en":"Spanish for English speakers","es-para-pt":"Spanish for Portuguese speakers"},
-   series={"guias":"Shortcut guides, app and teacher packs","interactivo":"Interactive practice","profes":"For teachers","dia-a-dia":"Everyday language","turismo":"For travelers","negocios":"Business","celpe-bras":"Celpe-Bras exam","cuentos-adultos":"Short stories · adults","cuentos-teens":"Short stories · teens","cuentos-chicos":"Short stories · kids","chicos":"Ponte Kids · ages 4–8"}),
+   series={"guias":"Shortcut guides, app and teacher packs","interactivo":"Interactive practice","profes":"For teachers","dia-a-dia":"Everyday language","turismo":"For travelers","negocios":"Business","celpe-bras":"Celpe-Bras exam","cuentos-adultos":"Short stories · adults","cuentos-teens":"Short stories · teens","cuentos-chicos":"Short stories · kids","chicos":"Ponte Kids · ages 4–8","club":"Club Ponte · monthly, for teachers"}),
  "es": dict(nav="Todas las guías", title="Todas las guías de Ponte Guides: portugués y español para adultos, adolescentes y chicos",
    desc="Todos los títulos de Ponte Guides: cuadernos de portugués de Brasil y de español, cuentos graduados, viajes, negocios, Celpe-Bras y cuadernos de actividades para chicos.",
    h1="Todas nuestras guías", lead="{n} títulos en cuatro combinaciones de idiomas. Los que dicen “Próximamente” ya están terminados y llegan pronto a la tienda.",
-   all="Todas", buy="Hotmart", buy2="Payhip", soon="Próximamente", pages="páginas", app="app",
+   all="Todas", buy="Hotmart", buy2="Payhip", soon="Próximamente", pages="páginas", app="app", club="20 fichas por mes · USD 5/mes",
    home="Volver al inicio", tease="Todas nuestras guías", teasep="Para adultos, adolescentes y chicos: cuentos, viajes, negocios, día a día, Celpe-Bras.", teaseb="Ver las {n} guías",
    combos={"pt-para-es":"Portugués para hispanohablantes","pt-para-en":"Portugués para angloparlantes","es-para-en":"Español para angloparlantes","es-para-pt":"Español para brasileños"},
-   series={"guias":"Guías, app y fichas para profes","interactivo":"Práctica interactiva","profes":"Para profes","dia-a-dia":"Día a día","turismo":"Para viajar","negocios":"Negocios","celpe-bras":"Examen Celpe-Bras","cuentos-adultos":"Cuentos · adultos","cuentos-teens":"Cuentos · adolescentes","cuentos-chicos":"Cuentos · chicos","chicos":"Ponte Kids · 4 a 8 años"}),
+   series={"guias":"Guías, app y fichas para profes","interactivo":"Práctica interactiva","profes":"Para profes","dia-a-dia":"Día a día","turismo":"Para viajar","negocios":"Negocios","celpe-bras":"Examen Celpe-Bras","cuentos-adultos":"Cuentos · adultos","cuentos-teens":"Cuentos · adolescentes","cuentos-chicos":"Cuentos · chicos","chicos":"Ponte Kids · 4 a 8 años","club":"Club Ponte · mensual para profes"}),
  "pt": dict(nav="Todos os materiais", title="Todos os materiais da Ponte Guides: espanhol e português para adultos, adolescentes e crianças",
    desc="Todos os títulos da Ponte Guides: cadernos de espanhol e de português do Brasil, contos graduados, viagem, negócios, Celpe-Bras e atividades para crianças.",
    h1="Todos os nossos materiais", lead="{n} títulos em quatro combinações de idiomas. Os marcados “Em breve” já estão prontos e chegam logo à loja.",
-   all="Todos", buy="Hotmart", buy2="Payhip", soon="Em breve", pages="páginas", app="app",
+   all="Todos", buy="Hotmart", buy2="Payhip", soon="Em breve", pages="páginas", app="app", club="20 fichas por mês · USD 5/mês",
    home="Voltar ao início", tease="Todos os nossos materiais", teasep="Para adultos, adolescentes e crianças: contos, viagem, negócios, dia a dia, Celpe-Bras.", teaseb="Ver os {n} materiais",
    combos={"pt-para-es":"Português para hispanofalantes","pt-para-en":"Português para falantes de inglês","es-para-en":"Espanhol para falantes de inglês","es-para-pt":"Espanhol para brasileiros"},
-   series={"guias":"Guias, app e fichas para professores","interactivo":"Prática interativa","profes":"Para professores","dia-a-dia":"Dia a dia","turismo":"Para viajar","negocios":"Negócios","celpe-bras":"Exame Celpe-Bras","cuentos-adultos":"Contos · adultos","cuentos-teens":"Contos · adolescentes","cuentos-chicos":"Contos · crianças","chicos":"Ponte Kids · 4 a 8 anos"}),
+   series={"guias":"Guias, app e fichas para professores","interactivo":"Prática interativa","profes":"Para professores","dia-a-dia":"Dia a dia","turismo":"Para viajar","negocios":"Negócios","celpe-bras":"Exame Celpe-Bras","cuentos-adultos":"Contos · adultos","cuentos-teens":"Contos · adolescentes","cuentos-chicos":"Contos · crianças","chicos":"Ponte Kids · 4 a 8 anos","club":"Clube Ponte · mensal para professores"}),
 }
-SERIES = ["guias","cuentos-adultos","cuentos-teens","cuentos-chicos","chicos","dia-a-dia","turismo","negocios","celpe-bras"]
+SERIES = ["guias","cuentos-adultos","cuentos-teens","cuentos-chicos","chicos","dia-a-dia","turismo","negocios","celpe-bras","club"]
 # combo que va primero según el idioma de la página
 FIRST = {"en": ["pt-para-en","es-para-en","pt-para-es","es-para-pt"], "es": ["pt-para-es","pt-para-en","es-para-en","es-para-pt"], "pt": ["es-para-pt","pt-para-es","es-para-en","pt-para-en"]}
 LVORD = {"A0":0,"A1":1,"A1–A2":1,"A2–B1":2,"B1":2,"B1–B2":3,"B2":3,"B1+":3,"A1–B2":4,"":5}
@@ -37,7 +37,7 @@ def card(p, k, up):
     on = p["hot"] or p["pay"]
     btns = "".join(f'<a class="btn sm{"" if i == 0 else " ghost"}" href="{u}">{lab}</a>' for i, (u, lab) in enumerate([(p["hot"], t["buy"]), (p["pay"], t["buy2"])]) if u)
     foot = f'<b class="pr">USD {p["price"]}</b>{btns}' if on else f'<span class="tag">{t["soon"]}</span>'
-    meta = " · ".join(x for x in [p["lv"], f'{p["pages"]} {t["pages"]}' if p["pages"] else t["app"]] if x)
+    meta = " · ".join(x for x in [p["lv"], f'{p["pages"]} {t["pages"]}' if p["pages"] else t["app"] if p["serie"] != "club" else t["club"]] if x)
     return (f'<article class="pc" data-c="{p["combo"]}"><img src="{up}img/cat/{p["img"]}" alt="{e(p["t"])}" width="360" height="509" loading="lazy">'
             f'<h3>{e(p["t"])}</h3><p class="pm">{e(t["combos"][p["combo"]])}<br>{e(meta)}</p><div class="pf">{foot}</div></article>')
 
@@ -73,3 +73,20 @@ def teaser(k, up):
     figs = "".join(f'<img src="{up}img/cat/{byn[i]["img"]}" alt="{e(byn[i]["t"])}" width="360" height="509" loading="lazy">' for i in pick if i in byn)
     return (f'<section class="band soon" id="soon"><div class="st"><h2>{e(t["tease"])}</h2><p>{e(t["teasep"])}</p>'
             f'<a class="btn big" href="{up}{PATH[k]}">{e(t["teaseb"].format(n=n))}</a></div><div class="sg six">{figs}</div></section>')
+
+SHOW = {"en": ("Our guides", "{n} titles for adults, teens and kids", "{n} titles", "See all guides"),
+        "es": ("Nuestras guías", "{n} títulos para adultos, adolescentes y chicos", "{n} títulos", "Ver todas las guías"),
+        "pt": ("Nossos materiais", "{n} títulos para adultos, adolescentes e crianças", "{n} títulos", "Ver todos os materiais")}
+def series_band(k, up):
+    """Banda de portada: una tarjeta por serie (tapa + nombre + cantidad) que lleva al catálogo."""
+    t = T[k]; h, sub, cnt, btn = SHOW[k]
+    def mine(s): return [p for p in DATA if p["serie"] == s or (s == "guias" and p["serie"] in ("interactivo", "profes"))]
+    tiles = ""
+    for s in SERIES:
+        items = mine(s)
+        if not items: continue
+        items.sort(key=lambda p: (not (p["hot"] or p["pay"]), FIRST[k].index(p["combo"]), p["n"]))
+        tiles += (f'<a class="st1" href="{up}{PATH[k]}#{s}"><img src="{up}img/cat/{items[0]["img"]}" alt="" width="360" height="509" loading="lazy">'
+                  f'<b>{e(t["series"][s])}</b><span>{cnt.format(n=len(items))}</span></a>')
+    return (f'<section class="band ours" id="guias"><div class="oh"><div><h2>{e(h)}</h2><p>{e(sub.format(n=len(DATA)))}</p></div>'
+            f'<a class="btn" href="{up}{PATH[k]}">{e(btn)}</a></div><div class="stg">{tiles}</div></section>')
