@@ -608,7 +608,7 @@
 "pages": 65,
 "price": "9",
 "hot": null,
-"pay": null,
+"pay": "https://payhip.com/b/3hfwl",
 "img": "p52.jpg"
 },
 {
@@ -620,7 +620,7 @@
 "pages": 65,
 "price": "9",
 "hot": null,
-"pay": null,
+"pay": "https://payhip.com/b/Drm9T",
 "img": "p53.jpg"
 },
 {
@@ -632,7 +632,7 @@
 "pages": 65,
 "price": "8",
 "hot": null,
-"pay": null,
+"pay": "https://payhip.com/b/fgq9r",
 "img": "p54.jpg"
 },
 {
@@ -644,7 +644,7 @@
 "pages": 65,
 "price": "7",
 "hot": null,
-"pay": null,
+"pay": "https://payhip.com/b/UYEfn",
 "img": "p55.jpg"
 },
 {
@@ -752,7 +752,7 @@
 "pages": 47,
 "price": "9",
 "hot": null,
-"pay": null,
+"pay": "https://payhip.com/b/De1kO",
 "img": "p64.jpg"
 },
 {
@@ -764,7 +764,7 @@
 "pages": 47,
 "price": "11",
 "hot": null,
-"pay": null,
+"pay": "https://payhip.com/b/7GsCi",
 "img": "p65.jpg"
 },
 {
@@ -776,7 +776,7 @@
 "pages": 47,
 "price": "11",
 "hot": null,
-"pay": null,
+"pay": "https://payhip.com/b/MNX7u",
 "img": "p66.jpg"
 },
 {
@@ -788,8 +788,56 @@
 "pages": 47,
 "price": "8",
 "hot": null,
-"pay": null,
+"pay": "https://payhip.com/b/BU4a7",
 "img": "p67.jpg"
+},
+{
+"n": 69,
+"t": "Frases da sala de aula: carteles de portugués para primaria (37 carteles, rutina, tarjetas, pases)",
+"serie": "aula",
+"combo": "pt-para-es",
+"lv": "",
+"pages": 63,
+"price": "6",
+"hot": null,
+"pay": null,
+"img": "p69.jpg"
+},
+{
+"n": 70,
+"t": "Classroom Phrases in Portuguese: elementary posters (37 posters, routine, cards, passes)",
+"serie": "aula",
+"combo": "pt-para-en",
+"lv": "",
+"pages": 63,
+"price": "8",
+"hot": null,
+"pay": null,
+"img": "p70.jpg"
+},
+{
+"n": 71,
+"t": "Classroom Phrases in Spanish: elementary posters (37 posters, routine, cards, passes)",
+"serie": "aula",
+"combo": "es-para-en",
+"lv": "",
+"pages": 63,
+"price": "8",
+"hot": null,
+"pay": null,
+"img": "p71.jpg"
+},
+{
+"n": 72,
+"t": "Frases para el aula: cartazes de espanhol para o ensino fundamental (37 cartazes, rotina, cartões, passes)",
+"serie": "aula",
+"combo": "es-para-pt",
+"lv": "",
+"pages": 63,
+"price": "6",
+"hot": null,
+"pay": null,
+"img": "p72.jpg"
 },
 {
 "n": 68,
