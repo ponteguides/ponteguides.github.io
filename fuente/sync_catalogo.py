@@ -8,7 +8,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 IMG = os.path.join(HERE, "..", "img-cat")          # build.py lo copia a <out>/img/cat/
 os.makedirs(IMG, exist_ok=True)
 
-SKIP = {31}                       # Club Ponte: membresía, va aparte
+SKIP = {31, 75, 76}                       # Club Ponte: membresía, va aparte
 FIXED = {                         # productos fuera de productos/<serie>/
  1: ("guias", "pt-para-en", "producto-portugues/portada.png"),
  2: ("guias", "pt-para-es", "producto-portugues/portada-es.png"),
